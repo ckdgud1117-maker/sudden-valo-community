@@ -1,0 +1,150 @@
+:root{
+  --bg:#0e1113;
+  --panel:#111416;
+  --muted:#9aa1a6;
+  --text:#e6eef0;
+  --accent:#ff6b6b;
+  --glass: rgba(255,255,255,0.03);
+  --surface:#0b0d0e;
+}
+
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:linear-gradient(180deg,var(--bg),#080909 120%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.brand{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+.logo{
+  font-weight:700;
+  letter-spacing:0.03em;
+  font-size:16px;
+}
+.subtitle{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.tabs{margin-left:auto;display:flex;gap:8px}
+.tab{
+  background:transparent;
+  color:var(--muted);
+  border:0;
+  padding:8px 10px;
+  border-radius:8px;
+  font-size:13px;
+}
+.tab.active{background:var(--glass); color:var(--text)}
+
+.content{
+  flex:1;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* single-screen layout: panels sized to fit mobile screen */
+.panel{
+  width:100%;
+  max-width:920px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-radius:12px;
+  padding:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.panel-header h2{margin:0;font-size:16px}
+.panel-header .meta{color:var(--muted);font-size:12px}
+
+.search-form{display:flex;gap:8px;margin-bottom:12px}
+.input{
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,0.03);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:10px;
+  flex:1;
+  font-size:14px;
+}
+.textarea{
+  background:var(--surface);
+  border:1px solid rgba(255,255,255,0.03);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:10px;
+  width:100%;
+  min-height:84px;
+  font-size:14px;
+  resize:none;
+}
+
+.btn{
+  background:transparent;
+  color:var(--text);
+  border:1px solid rgba(255,255,255,0.04);
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn-primary{background:linear-gradient(90deg,var(--accent),#ffa07a);border:none;color:#081013}
+.btn-ghost{background:transparent;border:1px dashed rgba(255,255,255,0.03);color:var(--muted)}
+
+.result{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+.result.empty{min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+.chip{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;color:var(--text);cursor:pointer}
+.chip.active{background:rgba(255,255,255,0.03)}
+
+.toggle-group{display:flex;gap:8px}
+
+.posts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.post{background:var(--panel);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:8px}
+.post .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.post .title{font-weight:700}
+.post .content{white-space:pre-wrap;color:var(--text);font-size:14px}
+
+.footer{padding:8px 12px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.footer .btn{padding:6px 8px;font-size:13px}
+
+/* Tabs visibility */
+.section{display:none}
+.section.active{display:block}
+
+/* Responsive: one-screen fit */
+@media (max-height:700px){
+  .panel{padding:10px}
+  .textarea{min-height:64px}
+}
+
+/* small screens */
+@media (max-width:600px){
+  .topbar{padding:10px}
+  .tabs{gap:6px}
+  .panel{border-radius:0;height:calc(100vh - 104px);overflow:auto}
+  body{background:var(--bg)}
+}

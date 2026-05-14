@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>서든어택 · 발로란트 커뮤니티</title>
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "nanoid": "https://esm.sh/nanoid@4.0.0"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">SA·VAL</div>
+        <div class="subtitle">서든어택 · 발로란트 커뮤니티</div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="sections">
+        <button class="tab active" data-section="search">전적검색</button>
+        <button class="tab" data-section="forum">자유게시판</button>
+        <button class="tab" data-section="settings">설정</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <!-- Search Section -->
+      <section id="section-search" class="section active" role="region" aria-label="전적검색">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>전적 검색</h2>
+            <div class="toggle-group">
+              <button id="game-sa" class="chip active">서든어택</button>
+              <button id="game-val" class="chip">발로란트</button>
+            </div>
+          </div>
+
+          <form id="search-form" class="search-form" autocomplete="off">
+            <input id="username" class="input" placeholder="닉네임을 입력하세요" aria-label="닉네임" />
+            <button type="submit" class="btn">검색</button>
+          </form>
+
+          <div id="search-result" class="result empty">
+            <div class="placeholder">닉네임으로 전적을 검색하세요</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Forum Section -->
+      <section id="section-forum" class="section" role="region" aria-label="자유게시판">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>자유게시판</h2>
+            <div class="meta">로컬 저장소 기반 테스트 게시판</div>
+          </div>
+
+          <form id="post-form" class="post-form">
+            <input id="post-author" class="input" placeholder="닉네임" required />
+            <input id="post-title" class="input" placeholder="제목" required />
+            <textarea id="post-content" class="textarea" placeholder="내용" required></textarea>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">게시</button>
+              <button type="button" id="clear-posts" class="btn btn-ghost">모두 삭제</button>
+            </div>
+          </form>
+
+          <div id="posts" class="posts">
+            <!-- posts injected here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="section-settings" class="section" role="region" aria-label="설정">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>설정</h2>
+          </div>
+
+          <div class="setting-row">
+            <label>다크모드</label>
+            <button id="toggle-dark" class="chip">토글</button>
+          </div>
+
+          <div class="setting-row">
+            <label>모바일 레이아웃 최적화</label>
+            <div class="meta">터치 친화적 크기와 한 화면 구성</div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>로컬 데모 • 게시물은 브라우저에 저장됩니다</div>
+      <div class="footer-links">
+        <button id="refresh-sample" class="btn btn-ghost">샘플 데이터</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
